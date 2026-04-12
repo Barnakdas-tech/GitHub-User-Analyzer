@@ -1,8 +1,3 @@
-/**
- * GitScope — Core Application Logic
- * Matches the functional and visual parity of v2 with professional structure.
- */
-
 const APP_STATE = {
     allRepos: [],
     userProfile: {},
@@ -27,14 +22,14 @@ const LANGUAGE_COLORS = {
     'Jupyter Notebook': '#f37626', 'Lua': '#000080', 'Elixir': '#6e4a7e',
 };
 
-// ── INITIALIZATION ──
+
 
 document.addEventListener('DOMContentLoaded', () => {
     initEventListeners();
 });
 
 function initEventListeners() {
-    // Theme & Navigation
+    
     document.getElementById('themeBtn').addEventListener('click', toggleTheme);
     document.getElementById('logoHome').addEventListener('click', goHome);
     document.getElementById('navExplorer').addEventListener('click', () => switchMainTab('explorer'));
@@ -42,7 +37,7 @@ function initEventListeners() {
     document.getElementById('tabRepos').addEventListener('click', () => switchRepoTab('repos'));
     document.getElementById('tabFavs').addEventListener('click', () => switchRepoTab('favs'));
     
-    // Settings Modal
+    
     const settingsModal = document.getElementById('settingsModal');
     const tokenInput = document.getElementById('tokenInput');
     document.getElementById('settingsBtn').addEventListener('click', () => {
@@ -57,7 +52,7 @@ function initEventListeners() {
         showToast('✓ Token saved');
     });
 
-    // Search
+    
     document.getElementById('homeBtn').addEventListener('click', analyzeProfile);
     document.getElementById('homeInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') analyzeProfile();
@@ -70,7 +65,7 @@ function initEventListeners() {
         });
     });
     
-    // Filters
+    
     document.getElementById('repoSearch').addEventListener('input', () => {
         clearTimeout(APP_STATE.debTimer);
         APP_STATE.debTimer = setTimeout(renderRepos, 280);
@@ -80,7 +75,7 @@ function initEventListeners() {
     document.getElementById('typeFilter').addEventListener('change', renderRepos);
 }
 
-// ── API LOGIC ──
+
 
 async function githubFetch(url) {
     const headers = { 'Accept': 'application/vnd.github+json' };
@@ -139,7 +134,7 @@ async function analyzeProfile() {
     }
 }
 
-// ── RENDERING ──
+
 
 function buildExplorer() {
     renderBanner();
@@ -251,7 +246,7 @@ function createRepoCard(r, i) {
         </div>`;
 }
 
-// ── DASHBOARD ──
+
 
 function buildDashboard() {
     if (APP_STATE.charts.lang) APP_STATE.charts.lang.destroy();
@@ -328,7 +323,7 @@ function drawCharts(langData) {
 
 function buildHeatmap() {
     const now = new Date();
-    const weeks = 53; // Show a full year for better visibility
+    const weeks = 53; 
     const cells = [];
     const monthLabels = [];
     let lastMonth = -1;
@@ -337,17 +332,17 @@ function buildHeatmap() {
         const colDate = new Date(now);
         colDate.setDate(colDate.getDate() - (w * 7));
 
-        // Add month label if it's a new month
+        
         if (colDate.getMonth() !== lastMonth) {
             monthLabels.push(`<div class="hmap-month-lbl" style="grid-column: span 4;">${colDate.toLocaleString('default', { month: 'short' })}</div>`);
             lastMonth = colDate.getMonth();
         } else {
-            // Placeholder to maintain spacing if needed (simplifying for now)
+            
         }
 
         const col = [0, 1, 2, 3, 4, 5, 6].map(d => {
             const dt = new Date(now);
-            dt.setDate(dt.getDate() - (w * 7 + (6 - d))); // Reverse day order to match GitHub (Sun at top)
+            dt.setDate(dt.getDate() - (w * 7 + (6 - d)));
             const key = dt.toISOString().slice(0, 10);
             const count = APP_STATE.allRepos.filter(r => r.pushed_at && r.pushed_at.slice(0, 10) === key).length;
             const lvl = count === 0 ? '' : count === 1 ? 'l1' : count <= 3 ? 'l2' : count <= 5 ? 'l3' : 'l4';
@@ -376,7 +371,7 @@ function buildHeatmap() {
     `;
 }
 
-// ── HELPERS ──
+
 
 function switchMainTab(tab) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));

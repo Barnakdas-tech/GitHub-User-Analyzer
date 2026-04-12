@@ -58,7 +58,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ── NAV ── */
+
 nav {
   position: sticky; top: 0; z-index: 200;
   background: rgba(8, 12, 20, 0.88);
@@ -100,11 +100,11 @@ nav {
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ── PAGE VIEWS ── */
+
 .page { display: none; }
 .page.active { display: block; }
 
-/* ── HERO / SEARCH ── */
+
 .hero {
   max-width: 680px; margin: 0 auto;
   padding: 5rem 1.5rem 3rem;
@@ -156,14 +156,14 @@ nav {
 }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ── SHARED SECTION TITLE ── */
+
 .sec-label {
   font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
   color: var(--muted); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
 }
 .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-/* ── LOADING / ERROR ── */
+
 .loading { display: none; flex-direction: column; align-items: center; gap: 1rem; padding: 6rem 0; color: var(--muted); }
 .spinner { width: 42px; height: 42px; border: 3px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -173,11 +173,11 @@ nav {
   border-radius: var(--radius); padding: 2rem; text-align: center; color: var(--red); margin: 2rem auto; max-width: 500px;
 }
 
-/* ── MAIN LAYOUT ── */
+
 .main { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 5rem; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
-/* ── EXPLORER PAGE ── */
+
 .profile-banner {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); overflow: hidden; margin-bottom: 1.25rem;
@@ -224,7 +224,7 @@ nav {
 }
 .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-/* quick stats row */
+
 .qstats {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px;
   margin-bottom: 1.25rem;
@@ -238,7 +238,7 @@ nav {
 .qstat-val { font-size: 1.75rem; font-weight: 800; font-family: var(--mono); color: var(--accent); line-height: 1; }
 .qstat-lbl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-top: 4px; }
 
-/* controls */
+
 .controls {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius-sm); padding: .9rem 1.1rem;
@@ -260,7 +260,7 @@ select.ctrl { cursor: pointer; }
   background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
 }
 
-/* tabs */
+
 .tab-bar {
   display: flex; gap: 4px; margin-bottom: 1.25rem;
   background: var(--surface); border: 1px solid var(--border);
@@ -273,7 +273,7 @@ select.ctrl { cursor: pointer; }
 }
 .tab-btn.active { background: var(--surface2); color: var(--text); border: 1px solid var(--border2); }
 
-/* repo grid */
+
 .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
 .repo-card {
   background: var(--surface); border: 1px solid var(--border);
@@ -319,7 +319,7 @@ select.ctrl { cursor: pointer; }
 .no-repos { grid-column: 1/-1; text-align: center; padding: 4rem 2rem; color: var(--muted); }
 .no-repos .nr-icon { font-size: 2.5rem; margin-bottom: .8rem; }
 
-/* ── DASHBOARD PAGE ── */
+
 .dash-grid {
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -341,7 +341,7 @@ select.ctrl { cursor: pointer; }
   border-radius: 6px; padding: 2px 8px; font-size: .68rem; color: var(--accent);
 }
 
-/* identity card */
+
 .id-card { grid-row: span 2; }
 .id-avatar {
   width: 96px; height: 96px; border-radius: 50%;
@@ -373,7 +373,7 @@ select.ctrl { cursor: pointer; }
 .badge.purple { background: rgba(176, 107, 255, .1); color: var(--purple); border: 1px solid rgba(176, 107, 255, .2); }
 .badge.orange { background: rgba(255, 154, 77, .1); color: var(--orange); border: 1px solid rgba(255, 154, 77, .2); }
 
-/* stats overview */
+
 .stats-overview {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
 }
@@ -392,10 +392,10 @@ select.ctrl { cursor: pointer; }
 .stat-box.c-yellow .stat-box-val { color: var(--yellow); }
 .stat-box.c-purple .stat-box-val { color: var(--purple); }
 
-/* chart card */
+
 .chart-wrap { position: relative; height: 220px; }
 
-/* language bar card */
+
 .lang-list { display: flex; flex-direction: column; gap: 10px; }
 .lang-row { display: flex; flex-direction: column; gap: 4px; }
 .lang-row-head { display: flex; justify-content: space-between; font-size: .8rem; }
@@ -404,7 +404,7 @@ select.ctrl { cursor: pointer; }
 .lang-track { height: 6px; background: var(--surface3); border-radius: 100px; overflow: hidden; }
 .lang-fill { height: 100%; border-radius: 100px; transition: width .8s ease; }
 
-/* top repos list */
+
 .top-repo-list { display: flex; flex-direction: column; gap: 8px; }
 .top-repo-item {
   display: flex; align-items: center; gap: 10px;
@@ -435,7 +435,7 @@ select.ctrl { cursor: pointer; }
   white-space: nowrap; font-weight: 600; flex-shrink: 0;
 }
 
-/* activity heatmap */
+
 .heatmap-wrap { 
   overflow-x: auto; 
   padding: 1rem 0;
@@ -460,7 +460,7 @@ select.ctrl { cursor: pointer; }
 .hmap-cell.l3 { background: #26a641; }
 .hmap-cell.l4 { background: #39d353; }
 
-/* GitHub-like colors for light theme */
+
 [data-theme="light"] .hmap-cell.l1 { background: #9be9a8; }
 [data-theme="light"] .hmap-cell.l2 { background: #40c463; }
 [data-theme="light"] .hmap-cell.l3 { background: #30a14e; }
@@ -476,7 +476,7 @@ select.ctrl { cursor: pointer; }
 }
 .hmap-legend .hmap-cell { width: 11px; height: 11px; }
 
-/* ── MODAL ── */
+
 .timeline { display: flex; flex-direction: column; gap: 0; }
 .tl-item {
   display: flex; gap: 12px; padding: .7rem 0;
@@ -498,7 +498,7 @@ select.ctrl { cursor: pointer; }
 .tl-text a:hover { text-decoration: underline; }
 .tl-time { font-size: .7rem; color: var(--dim); font-family: var(--mono); margin-top: 2px; }
 
-/* ── MODAL ── */
+
 .modal-overlay {
   position: fixed; inset: 0; z-index: 1000;
   background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
@@ -519,7 +519,7 @@ select.ctrl { cursor: pointer; }
 .modal-body { padding: 1.5rem; }
 .modal-foot { padding: 1rem 1.5rem 1.5rem; }
 
-/* ── TOAST ── */
+
 .toast {
   position: fixed; bottom: 2rem; right: 2rem;
   background: var(--green); color: #000;
@@ -529,7 +529,7 @@ select.ctrl { cursor: pointer; }
 }
 .toast.show { opacity: 1; }
 
-/* ── RESPONSIVE ── */
+
 @media(max-width:680px) {
   nav { padding: 0 1rem; }
   .hero { padding: 3rem 1rem 2rem; }
