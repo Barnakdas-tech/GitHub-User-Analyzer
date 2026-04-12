@@ -1,37 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>GitHub Analyzer Pro</title>
-  <link rel="stylesheet" href="CSS/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitScope — GitHub Profile Analyzer</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- External Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>🚀 GitHub Analyzer</h1>
+    <!-- NAV -->
+    <nav>
+        <div class="logo" id="logoHome">
+            <div class="logo-mark">⌥</div>
+            <span class="logo-text">GitScope</span>
+        </div>
+        <div class="nav-center" id="navCenter" style="display:none">
+            <button class="nav-tab active" id="navExplorer">Explorer</button>
+            <button class="nav-tab" id="navDashboard">Dashboard</button>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" id="settingsBtn" title="API Settings">⚙️</button>
+            <button class="icon-btn" id="themeBtn" title="Toggle theme">☀️</button>
+        </div>
+    </nav>
 
-    <div class="controls">
-      <input type="text" id="username" placeholder="Enter GitHub username">
-      <button onclick="fetchUser()">Search</button>
+    <!-- MODAL: SETTINGS -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>API Settings</h3>
+                <button class="icon-btn" id="closeSettings">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;">
+                    GitHub limits unauthenticated requests. Add a <strong>Personal Access Token</strong> to increase your rate limit (5,000 req/hr).
+                </p>
+                <div class="search-wrap" style="padding: 4px 4px 4px 16px; border-radius: 12px; margin-bottom: 0.5rem;">
+                    <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxx" style="font-size: 0.9rem;">
+                </div>
+                <p style="font-size: 0.7rem; color: var(--dim);">Token is stored locally in your browser.</p>
+            </div>
+            <div class="modal-foot">
+                <button class="btn-go" id="saveTokenBtn" style="width: 100%;">Save Token</button>
+            </div>
+        </div>
     </div>
 
-    <div class="filters">
-      <select id="sort" onchange="displayRepos()">
-        <option value="">Sort Repos</option>
-        <option value="stars">Stars</option>
-        <option value="name">Name</option>
-      </select>
+    <!-- PAGE: HOME SEARCH -->
+    <main class="page active" id="page-home">
+        <section class="hero">
+            <div class="hero-eyebrow">✦ GitHub Profile Analyzer</div>
+            <h1>Analyze any<br><em>GitHub</em> profile</h1>
+            <p class="hero-sub">Deep insights · Repo analytics · Activity heatmap</p>
+            
+            <div class="search-wrap">
+                <input type="text" id="homeInput" placeholder="Enter GitHub username…" autocomplete="off" spellcheck="false">
+                <button class="btn-go" id="homeBtn">Analyze →</button>
+            </div>
+            
+            <div class="quick-chips">
+                <span class="chip" data-user="torvalds">torvalds</span>
+                <span class="chip" data-user="gaearon">gaearon</span>
+                <span class="chip" data-user="sindresorhus">sindresorhus</span>
+                <span class="chip" data-user="addyosmani">addyosmani</span>
+                <span class="chip" data-user="getify">getify</span>
+            </div>
+        </section>
 
-      <input type="text" id="searchRepo" placeholder="Search repo..." oninput="displayRepos()">
-    </div>
+        <div class="loading" id="homeLoading">
+            <div class="spinner"></div>
+            <p>Fetching GitHub data…</p>
+        </div>
+        
+        <div class="error-box" id="homeError"></div>
+    </main>
 
-    <div id="loading" class="loading hidden">Loading...</div>
+    <!-- PAGE: EXPLORER -->
+    <main class="page" id="page-explorer">
+        <div class="main" id="explorerMain">
+            <div class="profile-banner" id="profileBanner"></div>
+            
+            <div class="qstats" id="qstats"></div>
+            
+            <div class="controls">
+                <input class="ctrl" type="text" id="repoSearch" placeholder="🔍  Search repos…">
+                <select class="ctrl" id="langFilter">
+                    <option value="">All Languages</option>
+                </select>
+                <select class="ctrl" id="sortBy">
+                    <option value="stars">⭐ Stars</option>
+                    <option value="forks">🍴 Forks</option>
+                    <option value="updated">🕐 Updated</option>
+                    <option value="name">A → Z</option>
+                    <option value="name_desc">Z → A</option>
+                </select>
+                <select class="ctrl" id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="source">Source Only</option>
+                    <option value="fork">Forked Only</option>
+                </select>
+                <div class="repo-count-badge" id="repoCount">—</div>
+            </div>
 
-    <div id="profile"></div>
-    <div id="repos"></div>
+            <div class="tab-bar">
+                <button class="tab-btn active" id="tabRepos">📦 Repositories</button>
+                <button class="tab-btn" id="tabFavs">❤️ Favorites</button>
+            </div>
 
-  </div>
+            <div id="repos-panel">
+                <div class="repo-grid" id="repoGrid">
+                    <!-- Dynamic Content -->
+                </div>
+                <div class="no-repos" id="noRepos" style="display:none">
+                    <div class="nr-icon">🔍</div>
+                    <p>No repos match your filters</p>
+                </div>
+            </div>
 
-  <script src="JAVASCRIPT/script.js"></script>
+            <div id="favs-panel" style="display:none">
+                <div class="repo-grid" id="favGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: DASHBOARD -->
+    <main class="page" id="page-dashboard">
+        <div class="main">
+            <div style="margin-bottom:1.2rem;padding-top:1.5rem;">
+                <div class="sec-label">Analytics Dashboard</div>
+            </div>
+            <div class="dash-grid" id="dashGrid"></div>
+        </div>
+    </main>
+
+    <!-- Feedback -->
+    <div class="toast" id="toast">✓ Copied to clipboard</div>
+
+    <!-- Application Script -->
+    <script src="JAVASCRIPT/script.js"></script>
 </body>
 </html>
